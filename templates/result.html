@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Analysis Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .term { display: inline-block; padding: 6px 10px; margin: 4px; border-radius: 6px; background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h1>Analysis Result</h1>
+  <p><strong>Match Score:</strong> {{ score }}%</p>
+  <h3>Top matching terms from your resume</h3>
+  {% if top_terms %}
+    <div>
+      {% for term, val in top_terms %}
+        <span class="term">{{ term }}</span>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No significant matching terms were found.</p>
+  {% endif %}
+
+  <hr>
+  <h3>Job Description (truncated)</h3>
+  <pre style="max-height:200px; overflow:auto;">{{ jd_text[:2000] }}</pre>
+  <hr>
+  <h3>Your Resume (truncated)</h3>
+  <pre style="max-height:200px; overflow:auto;">{{ resume_text[:2000] }}</pre>
+
+  <p><a href="{{ url_for('index') }}">Analyze another</a></p>
+</body>
+</html>
